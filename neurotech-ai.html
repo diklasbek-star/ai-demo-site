@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroTech AI — Решения на основе искусственного интеллекта</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Сброс и базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #06b6d4 100%);
+            --gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--light);
+            background-color: var(--darker);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        /* Хедер и навигация */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--accent);
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Герой секция */
+        .hero {
+            padding: 180px 0 100px;
+            background: var(--gradient-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+            top: -400px;
+            right: -200px;
+            z-index: 1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .ai-network {
+            width: 100%;
+            height: 400px;
+            position: relative;
+        }
+
+        .node {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--accent);
+        }
+
+        .node:nth-child(1) { top: 20%; left: 20%; }
+        .node:nth-child(2) { top: 40%; left: 50%; }
+        .node:nth-child(3) { top: 60%; left: 30%; }
+        .node:nth-child(4) { top: 30%; left: 70%; }
+        .node:nth-child(5) { top: 70%; left: 60%; }
+
+        .connection {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            transform-origin: left center;
+        }
+
+        /* Секция возможностей */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(30, 41, 59, 0.4);
+            border-radius: 16px;
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(6, 182, 212, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 25px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        /* Демо секция с AI */
+        .demo-section {
+            background: var(--gradient-dark);
+            border-radius: 24px;
+            padding: 60px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-section:before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+        }
+
+        .demo-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .demo-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .demo-box {
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .demo-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .demo-title i {
+            color: var(--accent);
+            font-size: 24px;
+        }
+
+        #demoInput {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 20px;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        #demoInput:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        #analyzeBtn {
+            width: 100%;
+        }
+
+        #demoResult {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid var(--success);
+            display: none;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .confidence {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Секция технологий */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(30, 41, 59, 0.4);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: rgba(37, 99, 235, 0.1);
+            transform: scale(1.05);
+        }
+
+        .tech-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        /* Футер */
+        footer {
+            background: var(--dark);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .footer-links a {
+            display: block;
+            color: var(--gray);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .hero-content, .demo-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .demo-section {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            
+            .feature-card {
+                padding: 30px 20px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Анимации */
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Хедер -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-brain logo-icon"></i>
+                NeuroTech<span style="color: var(--accent);">AI</span>
+            </a>
+            
+            <nav>
+                <div class="nav-links">
+                    <a href="#home">Главная</a>
+                    <a href="#solutions">Решения</a>
+                    <a href="#demo">Демо</a>
+                    <a href="#tech">Технологии</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Герой секция -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text fade-in">
+                <h1>Будущее бизнеса<br> в <span style="color: var(--accent);">искусственном интеллекте</span></h1>
+                <p>Мы создаем индивидуальные AI-решения, которые трансформируют данные в конкурентные преимущества. От анализа до автоматизации — мы делаем ИИ работающим на вас.</p>
+                <div class="hero-btns">
+                    <a href="#demo" class="btn btn-primary">Попробовать демо</a>
+                    <a href="#contact" class="btn btn-outline">Обсудить проект</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual fade-in">
+                <div class="ai-network" id="neuralNetwork"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Решения -->
+    <section class="section" id="solutions">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Наши AI-решения</h2>
+                <p>Интегрируем передовые технологии искусственного интеллекта в ваш бизнес</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Прогнозная аналитика</h3>
+                    <p>Модели машинного обучения для точного прогнозирования трендов, спроса и финансовых показателей.</p>
+                    <a href="#" class="btn btn-outline" style="padding: 10px 20px; font-size: 14px;">Подробнее →</a>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Автоматизация процессов</h3>
+                    <p>Интеллектуальные RPA-решения для автоматизации рутинных задач и бизнес-процессов.</p>
+                    <a href="#" class="btn btn-outline" style="padding: 10px 20px; font-size: 14px;">Подробнее →</a>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>AI-ассистенты</h3>
+                    <p>Умные чат-боты и голосовые помощники для поддержки клиентов и внутренних коммуникаций.</p>
+                    <a href="#" class="btn btn-outline" style="padding: 10px 20px; font-size: 14px;">Подробнее →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Демо секция -->
+    <section class="section" id="demo">
+        <div class="container">
+            <div class="demo-section">
+                <div class="demo-container">
+                    <div class="demo-content fade-in">
+                        <h3>Протестируйте AI-анализ текста</h3>
+                        <p>Наша модель анализирует эмоциональную окраску текста, определяет ключевые темы и оценивает тональность.</p>
+                        <p style="margin-top: 20px; font-size: 14px; color: var(--accent);">
+                            <i class="fas fa-info-circle"></i> Примеры для теста: "Отличный сервис, быстро решили мою проблему!" или "Жду уже третий день, когда мне ответят на письмо."
+                        </p>
+                    </div>
+                    
+                    <div class="demo-box fade-in">
+                        <div class="demo-title">
+                            <i class="fas fa-magic"></i>
+                            <h4>AI Анализатор тональности</h4>
+                        </div>
+                        
+                        <textarea id="demoInput" placeholder="Введите текст для анализа...">Отличный сервис! Очень быстро и качественно решили мою проблему. Рекомендую всем!</textarea>
+                        
+                        <button id="analyzeBtn" class="btn btn-primary">
+                            <i class="fas fa-brain"></i> Проанализировать текст
+                        </button>
+                        
+                        <div id="demoResult">
+                            <div class="result-header">
+                                <strong>Результат анализа:</strong>
+                                <span class="confidence">Уверенность: 92%</span>
+                            </div>
+                            <div id="resultText">
+                                Текст имеет <strong>положительную</strong> эмоциональную окраску. Определены ключевые темы: "сервис", "качество", "рекомендация". Автор доволен и выражает одобрение.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Технологии -->
+    <section class="section" id="tech">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Технологический стек</h2>
+                <p>Используем современные инструменты и фреймворки для создания эффективных решений</p>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-item fade-in">
+                    <div class="tech-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h4>Python</h4>
+                    <p style="font-size: 14px; color: var(--gray);">TensorFlow, PyTorch</p>
+                </div>
+                
+                <div class="tech-item fade-in">
+                    <div class="tech-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h4>Обработка данных</h4>
+                    <p style="font-size: 14px; color: var(--gray);">SQL, BigData, ETL</p>
+                </div>
+                
+                <div class="tech-item fade-in">
+                    <div class="tech-icon">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <h4>Web-интеграция</h4>
+                    <p style="font-size: 14px; color: var(--gray);">Node.js, React, API</p>
+                </div>
+                
+                <div class="tech-item fade-in">
+                    <div class="tech-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h4>Облачные решения</h4>
+                    <p style="font-size: 14px; color: var(--gray);">AWS, Azure, Docker</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">
+                        <i class="fas fa-brain logo-icon"></i>
+                        NeuroTech<span style="color: var(--accent);">AI</span>
+                    </a>
+                    <p style="margin-top: 20px; color: var(--gray); max-width: 300px;">
+                        Создаем будущее вместе с искусственным интеллектом. Индивидуальные решения для вашего бизнеса.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Решения</h4>
+                    <div class="footer-links">
+                        <a href="#">Прогнозная аналитика</a>
+                        <a href="#">Автоматизация</a>
+                        <a href="#">AI-ассистенты</a>
+                        <a href="#">Компьютерное зрение</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Компания</h4>
+                    <div class="footer-links">
+                        <a href="#">О нас</a>
+                        <a href="#">Кейсы</a>
+                        <a href="#">Блог</a>
+                        <a href="#">Карьера</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-envelope"></i> contact@neurotech.ai</a>
+                        <a href="#"><i class="fas fa-phone"></i> +7 (999) 123-45-67</a>
+                        <a href="#"><i class="fas fa-map-marker-alt"></i> Москва, Пресненская наб., 12</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 NeuroTech AI. Все права защищены.</p>
+                <p style="margin-top: 10px; font-size: 12px;">Сайт создан как демонстрация для портфолио на Kwork</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Анимация нейросети
+        function createNeuralNetwork() {
+            const container = document.getElementById('neuralNetwork');
+            if (!container) return;
+            
+            // Создаем узлы
+            for (let i = 0; i < 5; i++) {
+                const node = document.createElement('div');
+                node.className = 'node pulse';
+                container.appendChild(node);
+            }
+            
+            // Создаем соединения между узлами
+            const nodes = container.querySelectorAll('.node');
+            const connections = [
+                [0, 1], [0, 2], [1, 3], [2, 4], [3, 4], [1, 2]
+            ];
+            
+            connections.forEach(([from, to]) => {
+                const fromNode = nodes[from];
+                const toNode = nodes[to];
+                
+                const fromRect = fromNode.getBoundingClientRect();
+                const toRect = toNode.getBoundingClientRect();
+                
+                const containerRect = container.getBoundingClientRect();
+                
+                const x1 = fromRect.left + fromRect.width/2 - containerRect.left;
+                const y1 = fromRect.top + fromRect.height/2 - containerRect.top;
+                const x2 = toRect.left + toRect.width/2 - containerRect.left;
+                const y2 = toRect.top + toRect.height/2 - containerRect.top;
+                
+                const length = Math.sqrt((x2-x1)**2 + (y2-y1)**2);
+                const angle = Math.atan2(y2-y1, x2-x1) * 180 / Math.PI;
+                
+                const connection = document.createElement('div');
+                connection.className = 'connection';
+                connection.style.width = length + 'px';
+                connection.style.left = x1 + 'px';
+                connection.style.top = y1 + 'px';
+                connection.style.transform = `rotate(${angle}deg)`;
+                
+                container.appendChild(connection);
+            });
+        }
+        
+        // Демо анализатора текста
+        document.getElementById('analyzeBtn').addEventListener('click', function() {
+            const input = document.getElementById('demoInput').value.trim();
+            const resultDiv = document.getElementById('demoResult');
+            const resultText = document.getElementById('resultText');
+            
+            if (!input) {
+                alert('Пожалуйста, введите текст для анализа');
+                return;
+            }
+            
+            // Показываем анимацию загрузки
+            const btn = this;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Анализируем...';
+            btn.disabled = true;
+            
+            // Имитация работы ИИ (в реальном проекте здесь был бы fetch запрос к API)
+            setTimeout(() => {
+                // Простой анализ текста
+                const lowerInput = input.toLowerCase();
+                let sentiment = 'нейтральную';
+                let confidence = Math.floor(Math.random() * 20) + 80; // 80-99%
+                let topics = [];
+                
+                // Определяем тональность по ключевым словам
+                const positiveWords = ['отличный', 'прекрасный', 'хороший', 'быстро', 'качественно', 'рекомендую', 'спасибо'];
+                const negativeWords = ['плохой', 'ужасный', 'медленно', 'долго', 'проблема', 'жалоба', 'разочарован'];
+                
+                let positiveCount = 0;
+                let negativeCount = 0;
+                
+                positiveWords.forEach(word => {
+                    if (lowerInput.includes(word)) positiveCount++;
+                });
+                
+                negativeWords.forEach(word => {
+                    if (lowerInput.includes(word)) negativeCount++;
+                });
+                
+                if (positiveCount > negativeCount) {
+                    sentiment = 'положительную';
+                    confidence = 85 + Math.floor(Math.random() * 15);
+                } else if (negativeCount > positiveCount) {
+                    sentiment = 'отрицательную';
+                    confidence = 75 + Math.floor(Math.random() * 20);
+                }
+                
+                // Определяем темы
+                const possibleTopics = ['сервис', 'качество', 'время', 'проблема', 'рекомендация', 'ответ', 'письмо'];
+                possibleTopics.forEach(topic => {
+                    if (lowerInput.includes(topic)) topics.push(topic);
+                });
+                
+                if (topics.length === 0) topics = ['общее впечатление'];
+                
+                // Формируем результат
+                const topicsText = topics.map(t => `"${t}"`).join(', ');
+                resultText.innerHTML = `
+                    Текст имеет <strong>${sentiment}</strong> эмоциональную окраску. 
+                    ${positiveCount > 0 ? `Обнаружено ${positiveCount} положительных упоминаний. ` : ''}
+                    ${negativeCount > 0 ? `Обнаружено ${negativeCount} негативных упоминаний. ` : ''}
+                    Определены ключевые темы: ${topicsText}.
+                `;
+                
+                // Обновляем уверенность
+                document.querySelector('.confidence').textContent = `Уверенность: ${confidence}%`;
+                
+                // Показываем результат с анимацией
+                resultDiv.style.display = 'block';
+                resultDiv.style.opacity = '0';
+                resultDiv.style.transform = 'translateY(10px)';
+                
+                setTimeout(() => {
+                    resultDiv.style.transition = 'all 0.5s ease';
+                    resultDiv.style.opacity = '1';
+                    resultDiv.style.transform = 'translateY(0)';
+                }, 10);
+                
+                // Возвращаем кнопку в исходное состояние
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                
+            }, 1500); // Имитация задержки сети/обработки
+        });
+        
+        // Анимация появления элементов при скролле
+        function checkFadeIn() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight - 100;
+                
+                if (isVisible) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+        
+        // Мобильное меню
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            const icon = this.querySelector('i');
+            
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+                icon.className = 'fas fa-bars';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.backgroundColor = 'var(--dark)';
+                navLinks.style.padding = '30px';
+                navLinks.style.gap = '25px';
+                navLinks.style.borderTop = '1px solid rgba(255,255,255,0.05)';
+                icon.className = 'fas fa-times';
+            }
+        });
+        
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            createNeuralNetwork();
+            checkFadeIn();
+            
+            // Проверяем анимации при скролле
+            window.addEventListener('scroll', checkFadeIn);
+            
+            // Плавная прокрутка для якорных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    const targetElement = document.querySelector(href);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Закрываем мобильное меню если открыто
+                        const navLinks = document.querySelector('.nav-links');
+                        const menuBtn = document.querySelector('.mobile-menu-btn i');
+                        
+                        if (navLinks.style.display === 'flex') {
+                            navLinks.style.display = 'none';
+                            menuBtn.className = 'fas fa-bars';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
